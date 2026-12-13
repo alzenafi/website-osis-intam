@@ -1,0 +1,345 @@
+/* GANTI: warna aksen tiap divisi (accent = warna utama, strong = teks/latar logo, soft = latar kartu aktif). */
+[data-theme="bph"] {
+  --divisi-accent: #2563eb;
+  --divisi-strong: #1e3a8a;
+  --divisi-soft: #eff6ff;
+}
+
+[data-theme="aksi"] {
+  --divisi-accent: #1381ae;
+  --divisi-strong: #0e5f80;
+  --divisi-soft: #e8f6fb;
+}
+
+[data-theme="kedis"] {
+  --divisi-accent: #ff7722;
+  --divisi-strong: #a63d00;
+  --divisi-soft: #fff1e6;
+}
+
+[data-theme="wirus"] {
+  --divisi-accent: #f2c200;
+  --divisi-strong: #6b5200;
+  --divisi-soft: #fffbe6;
+}
+
+[data-theme="acade"] {
+  --divisi-accent: #0b4dcc;
+  --divisi-strong: #0b4dcc;
+  --divisi-soft: #eef3ff;
+}
+
+[data-theme="soslink"] {
+  --divisi-accent: #41c600;
+  --divisi-strong: #2e6b00;
+  --divisi-soft: #effbe8;
+}
+
+:root {
+  --divisi-accent: var(--blue-600);
+  --divisi-strong: var(--blue-900);
+  --divisi-soft: var(--blue-50);
+}
+
+.section--divisi {
+  background: var(--surface);
+}
+
+.divisi__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.divisi__nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid #9db9ee;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--blue-800);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.nav-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.nav-btn:hover:not(:disabled) {
+  border-color: var(--blue-700);
+  background: var(--blue-700);
+  color: var(--white);
+}
+
+.nav-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.divisi-track {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 1.618rem);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  padding-block: 0.5rem 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.divisi-track::-webkit-scrollbar {
+  display: none;
+}
+
+.divisi-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.divisi-track > li {
+  display: flex;
+  flex: 0 0 clamp(15rem, 70vw, 22rem);
+  scroll-snap-align: start;
+}
+
+.divisi-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1.618 / 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.2vw, 0.875rem);
+  overflow: hidden;
+  padding: clamp(1.125rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card), inset 0 3px 0 var(--divisi-accent);
+  color: inherit;
+  text-align: center;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+/* Logo divisi berwarna putih transparan: latar strong + ring terang agar tidak pucat. */
+.divisi-card__media {
+  display: grid;
+  width: clamp(4.25rem, 22vw, 7rem);
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--divisi-strong);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55),
+    0 10px 20px -12px rgba(15, 37, 87, 0.6);
+}
+
+.divisi-card__media img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.divisi-card__name {
+  color: var(--blue-900);
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  transition: color 0.25s var(--ease);
+}
+
+.divisi-card__go {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--divisi-soft);
+  color: var(--divisi-strong);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.divisi-card__go svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+@media (hover: hover) {
+  .divisi-card:hover {
+    border-color: var(--divisi-accent);
+    box-shadow: 0 30px 55px -32px rgba(30, 58, 138, 0.45), inset 0 3px 0 var(--divisi-accent);
+    transform: translateY(-0.35rem);
+  }
+
+  .divisi-card:hover .divisi-card__go {
+    background: var(--divisi-strong);
+    color: var(--white);
+  }
+}
+
+.divisi-card:active {
+  transform: scale(0.99);
+}
+
+.divisi-card.is-active {
+  border-color: var(--divisi-accent);
+  background: var(--divisi-soft);
+  box-shadow: var(--shadow-card), inset 0 3px 0 var(--divisi-accent);
+  box-shadow: 0 30px 55px -32px color-mix(in srgb, var(--divisi-strong) 38%, transparent), inset 0 3px 0 var(--divisi-accent);
+}
+
+.divisi-card.is-active .divisi-card__name {
+  color: var(--divisi-strong);
+}
+
+.divisi-card.is-active .divisi-card__go {
+  background: var(--divisi-strong);
+  color: var(--white);
+}
+
+.divisi-details {
+  max-width: 48rem;
+  margin-top: var(--space-4);
+  margin-inline: auto;
+}
+
+.divisi-hint {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.divisi-detail {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--divisi-accent);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--divisi-soft), #fff 70%);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 48rem) {
+  .divisi-detail {
+    grid-template-columns: 1.618fr 1fr;
+    align-items: start;
+  }
+}
+
+.divisi-detail:not([hidden]) {
+  animation: detail-in 0.35s var(--ease) both;
+}
+
+.divisi-detail h3 {
+  color: var(--divisi-strong);
+}
+
+.divisi-detail h3::before {
+  display: inline-block;
+  width: 0.58em;
+  height: 0.58em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--divisi-accent);
+  content: "";
+  vertical-align: 0.05em;
+}
+
+.divisi-detail p {
+  margin-top: var(--space-2);
+  color: var(--muted);
+}
+
+.divisi-foto {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--white);
+}
+
+.divisi-foto img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.divisi-foto__ph {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  background: linear-gradient(160deg, var(--divisi-soft), #fff);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.divisi-details.is-open .divisi-hint {
+  display: none;
+}
+
+.divisi-close {
+  display: none;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-top: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.divisi-details.is-open .divisi-close {
+  display: inline-flex;
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
