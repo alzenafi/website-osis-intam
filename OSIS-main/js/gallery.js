@@ -83,8 +83,11 @@ if (track && prevBtn && nextBtn) {
 }
 
 // Foto galeri yang ditambahkan tanpa atribut tetap hemat bandwidth.
-document.querySelectorAll("[data-gallery] img").forEach((img) => {
-  img.loading = "lazy";
-  img.decoding = "async";
-});
+const gallery = document.querySelector("[data-gallery]");
+if (gallery) {
+  gallery.querySelectorAll("img").forEach((img) => {
+    img.loading = "lazy";
+    img.decoding = "async";
+  });
+}
 })();

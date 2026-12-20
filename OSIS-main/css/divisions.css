@@ -253,13 +253,6 @@
   box-shadow: var(--shadow-soft);
 }
 
-@media (min-width: 48rem) {
-  .divisi-detail {
-    grid-template-columns: 1.618fr 1fr;
-    align-items: start;
-  }
-}
-
 .divisi-detail:not([hidden]) {
   animation: detail-in 0.35s var(--ease) both;
 }
@@ -284,6 +277,18 @@
   color: var(--muted);
 }
 
+.divisi-foto-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (max-width: 30rem) {
+  .divisi-foto-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
 .divisi-foto {
   margin: 0;
   overflow: hidden;
@@ -293,9 +298,18 @@
 }
 
 .divisi-foto img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.divisi-foto__label {
+  padding: 0.5rem 0.75rem;
+  color: var(--divisi-strong);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 .divisi-foto__ph {

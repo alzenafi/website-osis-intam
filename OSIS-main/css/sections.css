@@ -130,16 +130,30 @@
   background: var(--white);
 }
 
-/* Kolom mengalir sendiri: jumlah foto bebas, rasio asli tiap foto dipertahankan. */
+/* Galeri horizontal: jumlah foto bebas, swipe manual, auto-scroll halus. */
 .gallery-grid {
-  columns: 16rem 3;
-  column-gap: clamp(0.75rem, 2vw, 1.25rem);
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
   margin-top: var(--space-4);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.gallery-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-grid.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
 }
 
 .gallery-item {
-  break-inside: avoid;
-  margin-bottom: clamp(0.75rem, 2vw, 1.25rem);
+  flex: 0 0 clamp(15rem, 62vw, 24rem);
+  scroll-snap-align: start;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -150,26 +164,9 @@
 .gallery-item img {
   display: block;
   width: 100%;
-  height: auto;
-}
-
-.gallery-ph {
-  display: grid;
   aspect-ratio: 4 / 3;
-  place-items: center;
-  background: linear-gradient(160deg, var(--blue-50), #fff);
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.gallery-item--wide .gallery-ph {
-  aspect-ratio: 16 / 9;
-}
-
-.gallery-item--tall .gallery-ph {
-  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
 }
 
 .section--daftar {
