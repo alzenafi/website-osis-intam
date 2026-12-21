@@ -89,5 +89,27 @@ if (gallery) {
     img.loading = "lazy";
     img.decoding = "async";
   });
+
+  const prev = document.querySelector("[data-gallery-prev]");
+  const next = document.querySelector("[data-gallery-next]");
+  if (prev && next) {
+    const step = () => {
+      const item = gallery.querySelector(".gallery-item");
+      const gap = parseFloat(getComputedStyle(gallery).gap) || 0;
+      return item ? item.getBoundingClientRect().width + gap : gallery.clientWidth * 0.8;
+    };
+    const go = (dir) => gallery.scrollBy({ left: dir * step(), behavior: reduceMotion() ? "auto" : "smooth" });
+    const sync = () => {
+      const max = gallery.scrollWidth - gallery.clientWidth;
+      prev.disabled = gallery.scrollLeft <= 2;
+      next.disabled = gallery.scrollLeft >= max - 2;
+    };
+    prev.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    gallery.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    sync();
+  }
 }
 })();

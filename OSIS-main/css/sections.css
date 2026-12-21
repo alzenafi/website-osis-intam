@@ -130,7 +130,7 @@
   background: var(--white);
 }
 
-/* Galeri horizontal: jumlah foto bebas, swipe manual, auto-scroll halus. */
+/* Galeri horizontal: jumlah foto bebas, geser manual. */
 .gallery-grid {
   display: flex;
   gap: clamp(0.75rem, 2vw, 1.25rem);
