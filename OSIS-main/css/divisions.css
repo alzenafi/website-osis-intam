@@ -218,7 +218,6 @@
 .divisi-card.is-active {
   border-color: var(--divisi-accent);
   background: var(--divisi-soft);
-  box-shadow: var(--shadow-card), inset 0 3px 0 var(--divisi-accent);
   box-shadow: 0 30px 55px -32px color-mix(in srgb, var(--divisi-strong) 38%, transparent), inset 0 3px 0 var(--divisi-accent);
 }
 
@@ -304,23 +303,12 @@
   object-fit: cover;
 }
 
-.divisi-foto__label {
+.divisi-foto figcaption {
   padding: 0.5rem 0.75rem;
   color: var(--divisi-strong);
   font-size: 0.8125rem;
   font-weight: 700;
   text-align: center;
-}
-
-.divisi-foto__ph {
-  display: grid;
-  aspect-ratio: 4 / 3;
-  place-items: center;
-  background: linear-gradient(160deg, var(--divisi-soft), #fff);
-  color: var(--muted);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
 }
 
 .divisi-details.is-open .divisi-hint {

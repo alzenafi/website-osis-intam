@@ -39,6 +39,23 @@
   font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
 }
 
+.misi-progress {
+  display: inline-block;
+  margin-top: var(--space-2);
+  color: var(--blue-600);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+@media (min-width: 52rem) and (prefers-reduced-motion: no-preference) {
+  .section--misi .section__head {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
 .split {
   display: grid;
   gap: clamp(1.5rem, 4vw, var(--space-5));
@@ -77,6 +94,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  will-change: transform;
 }
 
 .hero__ring {

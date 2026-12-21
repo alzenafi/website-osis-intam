@@ -151,6 +151,53 @@ h3 {
   transform: none;
 }
 
+.will-reveal > li {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.will-reveal.is-visible > li {
+  opacity: 1;
+  transform: none;
+}
+
+.will-reveal > li:nth-child(2) {
+  transition-delay: 0.07s;
+}
+
+.will-reveal > li:nth-child(3) {
+  transition-delay: 0.14s;
+}
+
+.will-reveal > li:nth-child(4) {
+  transition-delay: 0.21s;
+}
+
+.will-reveal > li:nth-child(5) {
+  transition-delay: 0.28s;
+}
+
+.will-reveal > li:nth-child(6) {
+  transition-delay: 0.35s;
+}
+
+/* Placeholder saat gambar belum selesai dimuat; JS mehapus kelas ini setelah load/error. */
+img.img-skeleton {
+  background: linear-gradient(100deg, #eef3ff 20%, #dbeafe 50%, #eef3ff 80%) 0 0 / 200% 100%;
+  animation: skeleton-shimmer 1.4s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+:where(.nav-btn, .pengurus-tab, .divisi-close):active {
+  transform: scale(0.97);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -168,5 +215,9 @@ h3 {
   .will-reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  img.img-skeleton {
+    animation: none;
   }
 }
