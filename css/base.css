@@ -194,7 +194,7 @@ img.img-skeleton {
   }
 }
 
-:where(.nav-btn, .pengurus-tab, .divisi-close):active {
+:where(.nav-btn, .pengurus-tab, .divisi-close, .misi-toggle):active {
   transform: scale(0.97);
 }
 
